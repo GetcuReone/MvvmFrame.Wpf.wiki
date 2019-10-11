@@ -44,3 +44,5 @@ namespace Example_MvvmFrame.Wpf.Pages
 
 That's all. Your page is ready to go :)
 Further work on view-model
+
+This example is useful for further study of the library.
