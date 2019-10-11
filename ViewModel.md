@@ -62,7 +62,8 @@ namespace Example_MvvmFrame.Wpf.ViewModels
 {
     public class HomeViewModel: ViewModelBase
     {
-        public string Title => "Is Home page";
+        public string Title { get => _title; set => SetPropertyValue(ref _title, value); }
+        private string _title = "Is Home page";
     }
 }
 ~~~~
