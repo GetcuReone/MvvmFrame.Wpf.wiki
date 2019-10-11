@@ -24,4 +24,23 @@ namespace Example_MvvmFrame.Wpf.Pages
     }
 }
 ~~~~
-5. 
+5. Remove the default constructor. Inherit the class 'HomePage' from the interface 'MvvmFrame.Interfaces.IPage' and implement the interface method like this:
+~~~~
+namespace Example_MvvmFrame.Wpf.Pages
+{
+    /// <summary>
+    /// Interaction logic for HomePage.xaml
+    /// </summary>
+    public partial class HomePage : Page, IPage
+    {
+        public void InitializePageComponent<TViewModel>(TViewModel viewModel) where TViewModel : IViewModel
+        {
+            DataContext = viewModel;
+            InitializeComponent();
+        }
+    }
+}
+~~~~
+
+That's all. Your page is ready to go :)
+Further work on view-model
