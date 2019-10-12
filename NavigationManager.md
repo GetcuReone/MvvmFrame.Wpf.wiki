@@ -1,7 +1,7 @@
 # NavigationManager
 One of the most important parts of the library. Responsible for the relationship between frame navigation and models.
 Models associated with the same frame will have the same instance NavigationManager.
-NavigationM### anager that controls the operation of methods 'Navigate', 'OnLoadPageAsync', 'OnGoPageAsync' and 'OnLeavePageAsync'.
+NavigationManager anager that controls the operation of methods 'Navigate', 'OnLoadPageAsync', 'OnGoPageAsync' and 'OnLeavePageAsync'.
 
 ## Properties
 
