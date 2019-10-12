@@ -226,5 +226,12 @@ Each time the property changes, if the setting 'Options.UseVerification' is enab
         }
     }
 }
-Our handler will work if the setting 'Options.UseVerifyPropertyChange' is enabled.
 ~~~~
+Our handler will work if the setting 'Options.UseVerifyPropertyChange' is enabled.
+Now this is the end of the example, you can run.
+
+### PS
+1. If the setting 'Options.UseOnlyOnPropertyChanged' is enabled, then the method 'Verification' and event 'VerifyPropertyChange' will not work
+2. Try to use methods 'CreateViewModel', 'GetViewModel' or 'GetModel' instead of the constructor
+3. Methods 'CreateViewModel', 'GetViewModel' and 'GetModel' use a method 'CreateObject'
+4. Try to redefine the Method 'Initialize' to the place of use of the constructor
