@@ -235,3 +235,7 @@ Now this is the end of the example, you can run.
 2. Try to use methods 'CreateViewModel', 'GetViewModel' or 'GetModel' instead of the constructor
 3. Methods 'CreateViewModel', 'GetViewModel' and 'GetModel' use a method 'CreateObject'
 4. Try to redefine the Method 'Initialize' to the place of use of the constructor
+5. Similar methods in the model work the same as in the view-model.
+
+The performance of the model is tested by [tests](https://github.com/GetcuReone/MvvmFrame.Wpf/tree/master/MvvmFrame.Wpf/MvvmFrame.Wpf.UnitTests/Model).
+The performance of the view-model is tested by [tests](https://github.com/GetcuReone/MvvmFrame.Wpf/tree/master/MvvmFrame.Wpf/MvvmFrame.Wpf.UnitTests/ViewModel).
