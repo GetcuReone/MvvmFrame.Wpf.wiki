@@ -131,3 +131,100 @@ namespace Example_MvvmFrame.Wpf
 }
 ~~~~
 Now you can run the application and see
+
+### How does a property value change?
+Take the previous example again.
+1. Add a textbox to the home page
+~~~~
+<Grid Background="Azure">
+        <StackPanel Orientation="Vertical">
+            <TextBlock
+                Margin="10"
+                FontSize="24"
+                Text="{Binding Title}" />
+            <TextBox Margin="10" Text="{Binding Text}" />
+            <TextBox Margin="10"/>
+        </StackPanel>
+    </Grid>
+~~~~
+2. In the HomeViewModel class, override the methods Verification and OnErrors
+~~~~
+namespace Example_MvvmFrame.Wpf.ViewModels
+{
+    public class HomeViewModel: ViewModelBase
+    {
+        public string Title { get => _title; set => SetPropertyValue(ref _title, value); }
+        private string _title = "Is Home page";
+
+        public string Text { get => _text; set => SetPropertyValue(ref _text, value); }
+        private string _text;
+
+        public override string Verification(string propertyName)
+        {
+            switch (propertyName)
+            {
+                case nameof(Text):
+                    if (Text.Last() == '+')
+                        return "Can not use '+'";
+                    break;
+            }
+            
+            return base.Verification(propertyName);
+        }
+
+        public override void OnErrors(List<Func<string>> getErrorMessageList)
+        {
+            foreach (var getMessage in getErrorMessageList)
+                MessageBox.Show(getMessage());
+        }
+    }
+}
+~~~~
+Each time the property changes, if the setting 'Options.UseVerification' is enabled, the method 'Verification' will be called. If an error message is returned when a property is changed, then you can process it in the method 'OnErrors'and also the property will return the previous value. This is not the end of the example, but you can already run and see.
+5. Now let's subscribe to the property change event
+~~~~
+    public class HomeViewModel: ViewModelBase
+    {
+        public string Title { get => _title; set => SetPropertyValue(ref _title, value); }
+        private string _title = "Is Home page";
+
+        public string Text { get => _text; set => SetPropertyValue(ref _text, value); }
+        private string _text;
+
+        public HomeViewModel()
+        {
+            VerifyPropertyChange += OnVerifyPropertyChange;
+        }
+
+        public override string Verification(string propertyName)
+        {
+            switch (propertyName)
+            {
+                case nameof(Text):
+                    if (Text.Last() == '+')
+                        return "Can not use '+' (Verification)";
+                    break;
+            }
+            return base.Verification(propertyName);
+        }
+
+        public void OnVerifyPropertyChange(IModel model, MvvmElementPropertyVerifyChangeEventArgs args)
+        {
+            switch (args.PropertyName)
+            {
+                case nameof(Text):
+                    if (Text.First() == '+')
+                        args.AddError(() => "Can not use '+' (OnVerifyPropertyChange)");
+                    break;
+            }
+        }
+
+        public override void OnErrors(List<Func<string>> getErrorMessageList)
+        {
+            foreach (var getMessage in getErrorMessageList)
+                MessageBox.Show(getMessage());
+        }
+    }
+}
+Our handler will work if the setting 'Options.UseVerifyPropertyChange' is enabled.
+~~~~
